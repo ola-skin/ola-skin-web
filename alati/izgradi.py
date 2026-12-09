@@ -17,10 +17,14 @@ STRANICE = [  # (datoteka u src/stranice, put, naslov, opis)
      "Studio ljepote OLA, REVIDERM centar za njegu lica u Zagrebu od 2005. Upoznajte naš tim."),
     ("cjenik", "/cjenik/", "Cjenik – Studio ljepote OLA, Zagreb",
      "Cjenik usluga i REVIDERM proizvoda Studija ljepote OLA s baznim cijenama te strojno čitljivi cjenici i arhiva."),
+    ("pravila-privatnosti", "/pravila-privatnosti/", "Pravila privatnosti – Studio ljepote OLA",
+     "Kako Studio ljepote OLA (BEMAKO d.o.o.) postupa s osobnim podacima u skladu s GDPR-om."),
+    ("politika-kolacica", "/politika-kolacica/", "Politika kolačića – Studio ljepote OLA",
+     "Web stranica Studija ljepote OLA ne koristi kolačiće."),
     ("kontakt", "/kontakt/", "Kontakt – Studio ljepote OLA, Zagreb",
      "Studio ljepote OLA, Cernička 19, 10000 Zagreb. Narudžbe na 01 3011 580. Pon – pet 7 – 21 h, subota 9 – 14 h."),
 ]
-PREUSMJERENJA = {"about": "/o-nama/", "contact": "/kontakt/", "njega-tijela": "/usluge/"}
+PREUSMJERENJA = {"about": "/o-nama/", "contact": "/kontakt/", "njega-tijela": "/usluge/", "privacy": "/pravila-privatnosti/", "cookies": "/politika-kolacica/"}
 
 
 def dt(iso):
