@@ -1,0 +1,68 @@
+#!/usr/bin/env python3
+"""Gradi stranice iz src/sablon.html + src/stranice/*.html.  Pokretanje: python3 alati/izgradi.py"""
+import html, json, os
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+
+STRANICE = [  # (datoteka u src/stranice, put, naslov, opis)
+    ("index", "/", "Studio ljepote OLA – tretmani lica, Zagreb",
+     "Studio ljepote OLA, Cernička 19, Zagreb – REVIDERM tretmani lica od 2005.: analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tel. 01 3011 580."),
+    ("njega-lica", "/njega-lica/", "Tretmani lica – Studio ljepote OLA, Zagreb",
+     "REVIDERM tretmani lica u Zagrebu: analiza kože, čišćenje lica, posebni tretmani, VEGA anti-age, egzosomi, mikrodermoabrazija, microneedling, MD Prolift."),
+    ("usluge", "/usluge/", "Ostale usluge – Studio ljepote OLA, Zagreb",
+     "Njega tijela, Afrodita rituali, masaže, depilacija, manikura, pedikura, nokti, obrve i trepavice u Studiju ljepote OLA, Cernička 19, Zagreb."),
+    ("o-nama", "/o-nama/", "O nama – Studio ljepote OLA, Zagreb",
+     "Studio ljepote OLA, REVIDERM centar za njegu lica u Zagrebu od 2005. Upoznajte naš tim."),
+    ("cjenik", "/cjenik/", "Cjenik – Studio ljepote OLA, Zagreb",
+     "Cjenik usluga i REVIDERM proizvoda Studija ljepote OLA s baznim cijenama te strojno čitljivi cjenici i arhiva."),
+    ("kontakt", "/kontakt/", "Kontakt – Studio ljepote OLA, Zagreb",
+     "Studio ljepote OLA, Cernička 19, 10000 Zagreb. Narudžbe na 01 3011 580. Pon – pet 7 – 21 h, subota 9 – 14 h."),
+]
+PREUSMJERENJA = {"about": "/o-nama/", "contact": "/kontakt/", "njega-tijela": "/usluge/"}
+
+
+def dt(iso):
+    return datetime.fromisoformat(iso).strftime("%d.%m.%Y. u %H:%M")
+
+
+def datoteke():
+    put = P("cjenik", "stanje.json")
+    st = json.load(open(put, encoding="utf-8")) if os.path.exists(put) else {}
+    redovi = []
+    for vrsta, stalno in (("USLUGE", "usluge.csv"), ("ROBA", "roba.csv")):
+        e = st.get(vrsta)
+        if e:
+            d = html.escape(e["datoteka"])
+            redovi.append(f'<tr><td>{vrsta.capitalize()}</td><td><a href="/cjenik/{d}"><code>{d}</code></a><br>'
+                          f'<small>Stalna adresa: <a href="/cjenik/{stalno}">ola-skin.com/cjenik/{stalno}</a></small></td>'
+                          f'<td>{dt(e["objavljeno"])}</td></tr>')
+    return ('<div class="scroll"><table class="price"><tr><td><b>Vrsta</b></td><td><b>Aktualni cjenik</b></td><td><b>Objavljeno</b></td></tr>'
+            + "".join(redovi) + "</table></div>")
+
+
+def main():
+    sablon = open(P("src", "sablon.html"), encoding="utf-8").read()
+    nav = [l.split("|", 1) for l in open(P("src", "nav.txt"), encoding="utf-8").read().split("\n") if l.strip()]
+    for ime, put, naslov, opis in STRANICE:
+        sadrzaj = open(P("src", "stranice", ime + ".html"), encoding="utf-8").read()
+        if "{{DATOTEKE}}" in sadrzaj:
+            sadrzaj = sadrzaj.replace("{{DATOTEKE}}", datoteke())
+        n = "".join(f'<a href="{h}"{" aria-current=page" if h == put else ""}>{t}</a>' for h, t in nav)
+        skripta = '<script src="/cjenik.js"></script>' if ime == "cjenik" else ""
+        out = (sablon.replace("{{NASLOV}}", naslov).replace("{{OPIS}}", opis).replace("{{PUT}}", put)
+               .replace("{{NAV}}", n).replace("{{SKRIPTA}}", skripta).replace("{{SADRZAJ}}", sadrzaj.strip()))
+        cilj = P("index.html") if ime == "index" else P(ime, "index.html")
+        os.makedirs(os.path.dirname(cilj), exist_ok=True)
+        open(cilj, "w", encoding="utf-8").write(out)
+    for s, cilj in PREUSMJERENJA.items():
+        os.makedirs(P(s), exist_ok=True)
+        open(P(s, "index.html"), "w", encoding="utf-8").write(
+            f'<!DOCTYPE html><meta charset="utf-8"><title>Preusmjeravanje</title><link rel="canonical" href="https://ola-skin.com{cilj}">'
+            f'<meta http-equiv="refresh" content="0; url={cilj}"><a href="{cilj}">ola-skin.com{cilj}</a>')
+    print("Stranice izgrađene")
+
+
+if __name__ == "__main__":
+    main()

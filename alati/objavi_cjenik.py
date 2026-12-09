@@ -130,22 +130,10 @@ OKVIR = """<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} – Studio ljepote OLA</title>
 <style>body{{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;color:#2a1418}}
 a{{color:#8a2340}}table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #eadcd8;padding:8px;text-align:left}}
-code{{overflow-wrap:anywhere}}</style></head><body><p><a href="/">← Studio ljepote OLA</a></p>{b}</body></html>"""
+code{{overflow-wrap:anywhere}}</style></head><body><p><a href="/">← Studio ljepote OLA</a> · <a href="/cjenik/">Cjenik</a></p>{b}</body></html>"""
 
 
 def stranice(stanje):
-    b = ["<h1>Cjenik robe i usluga</h1>",
-         "<p>Strojno čitljivi cjenici objavljeni prema Pravilnicima (NN 132/2026). "
-         "CSV, UTF-8, separator točka-zarez.</p><table><tr><th>Vrsta</th><th>Aktualni cjenik</th><th>Objavljeno</th></tr>"]
-    for vrsta in ("USLUGE", "ROBA"):
-        st = stanje.get(vrsta)
-        if st:
-            d = html.escape(st["datoteka"])
-            b.append(f'<tr><td>{vrsta.capitalize()}</td><td><a href="{d}"><code>{d}</code></a><br>'
-                     f'Stalna adresa: <a href="{STALNO[vrsta]}">{STALNO[vrsta]}</a></td><td>{dt(st["objavljeno"])}</td></tr>')
-    b.append('</table><p><a href="arhiva/">Arhiva prethodnih cjenika</a></p>')
-    open(P("cjenik", "index.html"), "w", encoding="utf-8").write(OKVIR.format(t="Cjenik", b="".join(b)))
-
     a = ["<h1>Arhiva cjenika</h1><p>Prethodni cjenici, najnoviji prvi.</p>"]
     arh = stanje.get("arhiva", [])
     if not arh:
@@ -163,3 +151,6 @@ def stranice(stanje):
 
 if __name__ == "__main__":
     main()
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import izgradi
+    izgradi.main()

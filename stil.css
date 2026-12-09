@@ -1,0 +1,52 @@
+:root{--bg:#fbf6f4;--blush:#f2d6d1;--wine:#6b1f35;--ink:#2a1418;--muted:#6e5257;--acc:#d9546b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+a{color:var(--wine)}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,246,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid #eadcd8}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:Marcellus,serif;font-size:22px;font-weight:400;margin-right:auto;color:var(--wine)}
+nav a{text-decoration:none;color:var(--ink);padding:8px 0;border-bottom:2px solid transparent}
+nav a[aria-current=page]{color:var(--wine);border-bottom-color:var(--acc)}
+nav b a{font:inherit;color:inherit;border:0}
+.hero{background:var(--blush)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);color:var(--wine)}
+.hero p{font-size:19px;max-width:30em;color:var(--muted)}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;padding:13px 26px;border-radius:40px;margin-top:10px}
+.btn.alt{background:transparent;color:var(--wine);border:1.5px solid var(--wine);margin-left:8px}
+.hero svg{width:100%;height:auto;max-height:460px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;padding:24px}
+.card h3{font-size:22px;color:var(--wine)}
+.card p{margin:0;color:var(--muted)}
+h2{font-size:clamp(32px,4vw,44px);color:var(--wine)}
+.price{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+.price td{padding:14px 18px;border-bottom:1px solid #f0e4e1}
+.price td:last-child{text-align:right;white-space:nowrap;font-weight:500}
+.price small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.note{font-size:14px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tabs button{font:inherit;padding:10px 22px;border-radius:40px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--wine);color:#fff}
+.tabs input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 18px;border-radius:40px;border:1.5px solid #e2c6c1;background:#fff;min-height:44px}
+details{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px 18px;font-family:Marcellus,serif;font-size:19px;color:var(--wine);list-style-position:inside}
+summary span{font-family:Jost,sans-serif;font-size:14px;color:var(--muted);margin-left:6px}
+details .price{border-radius:0}
+.dark{background:var(--wine);color:#fbeff0}
+.dark h2{color:#fff}.dark a{color:#ffd0d8}
+.tl{list-style:none;padding:0;margin:0}.tl li{padding:8px 0;border-bottom:1px solid #eadcd8}.tl b{display:inline-block;width:4.5em;color:var(--wine)}
+.lead{font-size:19px;max-width:44em;color:var(--muted);margin:0 0 24px}
+.face .card{border-top:4px solid var(--acc)}
+.gh{margin:22px 0 10px;font-size:24px;color:var(--wine)}
+.others{font-size:18px;color:var(--muted);max-width:50em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
+@media(prefers-reduced-motion:no-preference){.hero svg .leaf{transform-origin:200px 330px;animation:sway 6s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(3deg)}}}
+.page-h{background:var(--blush)}.page-h h1{font-size:clamp(36px,5vw,56px);color:var(--wine)}.page-h p{font-size:19px;max-width:40em;color:var(--muted);margin:0}
+.card a.more{display:inline-block;margin-top:10px}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
