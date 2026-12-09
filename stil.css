@@ -50,3 +50,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 .page-h{background:var(--blush)}.page-h h1{font-size:clamp(36px,5vw,56px);color:var(--wine)}.page-h p{font-size:19px;max-width:40em;color:var(--muted);margin:0}
 .card a.more{display:inline-block;margin-top:10px}
 .scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.photo{background:linear-gradient(#fff 35%,#f6e1dc);border-radius:14px;overflow:hidden;margin:0 0 16px;line-height:0}
+.photo img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
+.photo.wide{border-radius:18px;margin:0 0 28px;background:linear-gradient(#fff 30%,#f2d6d1)}
+.team .card{padding:16px 16px 24px}
