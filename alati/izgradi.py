@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Gradi stranice iz src/sablon.html + src/stranice/*.html.  Pokretanje: python3 alati/izgradi.py"""
-import html, json, os
+import hashlib, html, json, os
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -50,8 +50,9 @@ def main():
         if "{{DATOTEKE}}" in sadrzaj:
             sadrzaj = sadrzaj.replace("{{DATOTEKE}}", datoteke())
         n = "".join(f'<a href="{h}"{" aria-current=page" if h == put else ""}>{t}</a>' for h, t in nav)
-        skripta = '<script src="/cjenik.js"></script>' if ime == "cjenik" else ""
-        out = (sablon.replace("{{NASLOV}}", naslov).replace("{{OPIS}}", opis).replace("{{PUT}}", put)
+        skripta = '<script src="/cjenik.js?v=2"></script>' if ime == "cjenik" else ""
+        v = hashlib.md5(open(P("stil.css"), "rb").read()).hexdigest()[:8]
+        out = (sablon.replace('href="/stil.css"', f'href="/stil.css?v={v}"').replace("{{NASLOV}}", naslov).replace("{{OPIS}}", opis).replace("{{PUT}}", put)
                .replace("{{NAV}}", n).replace("{{SKRIPTA}}", skripta).replace("{{SADRZAJ}}", sadrzaj.strip()))
         cilj = P("index.html") if ime == "index" else P(ime, "index.html")
         os.makedirs(os.path.dirname(cilj), exist_ok=True)

@@ -52,5 +52,5 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 .scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .photo{background:linear-gradient(#fff 35%,#f6e1dc);border-radius:14px;overflow:hidden;margin:0 0 16px;line-height:0}
 .photo img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
-.photo.wide{border-radius:18px;margin:0 0 28px;background:linear-gradient(#fff 30%,#f2d6d1)}
+.photo.wide{border-radius:18px;margin:0 auto 28px;max-width:860px;background:linear-gradient(#fff 30%,#f2d6d1)}
 .team .card{padding:16px 16px 24px}
