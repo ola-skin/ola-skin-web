@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Studio ljepote OLA</title>
+<title>Studio ljepote OLA – tretmani lica, Zagreb</title>
 <meta name="claude:search" content="Nacrt web stranice za studio ljepote: usluge, cjenik usluga i proizvoda učitan iz CSV datoteka, kontakt i radno vrijeme. Rozi i vinski tonovi, ilustracija ogledala.">
-<meta name="description" content="Studio ljepote OLA, Cernička 19, Zagreb – REVIDERM centar za njegu lica i tijela od 2005. Tretmani lica, tijela, depilacija, manikura i pedikura. Tel. 01 3011 580.">
+<meta name="description" content="Studio ljepote OLA, Cernička 19, Zagreb – REVIDERM tretmani lica od 2005.: analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tretmani lica, tijela, depilacija, manikura i pedikura. Tel. 01 3011 580.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -48,6 +48,10 @@ details .price{border-radius:0}
 .dark{background:var(--wine);color:#fbeff0}
 .dark h2{color:#fff}.dark a{color:#ffd0d8}
 .tl{list-style:none;padding:0;margin:0}.tl li{padding:8px 0;border-bottom:1px solid #eadcd8}.tl b{display:inline-block;width:4.5em;color:var(--wine)}
+.lead{font-size:19px;max-width:44em;color:var(--muted);margin:0 0 24px}
+.face .card{border-top:4px solid var(--acc)}
+.gh{margin:22px 0 10px;font-size:24px;color:var(--wine)}
+.others{font-size:18px;color:var(--muted);max-width:50em}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
 footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:center}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
@@ -55,13 +59,13 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>OLA</b><a href="#usluge">Usluge</a><a href="#o-nama">O nama</a><a href="#cjenik">Cjenik</a><a href="#kontakt">Kontakt</a></div></nav>
+<nav><div class="wrap"><b>OLA</b><a href="#lice">Tretmani lica</a><a href="#usluge">Ostale usluge</a><a href="#o-nama">O nama</a><a href="#cjenik">Cjenik</a><a href="#kontakt">Kontakt</a></div></nav>
 
 <header class="hero band"><div class="wrap">
   <div>
-    <h1>Studio ljepote OLA</h1>
-    <p>REVIDERM centar za njegu lica i tijela u Zagrebu od 2005. Svaki tretman prilagođavamo vašoj koži, uz analizu lica prije prvog dolaska.</p>
-    <a class="btn" href="tel:+38513011580">Naruči termin: 01 3011 580</a><a class="btn alt" href="#cjenik">Cjenik</a>
+    <h1>Njega lica koja počinje analizom vaše kože</h1>
+    <p>Studio ljepote OLA, REVIDERM centar u Zagrebu od 2005. Akne, ožiljci, dehidracija, osjetljiva koža ili znakovi starenja: tretman i kućnu njegu biramo prema onome što vaša koža treba.</p>
+    <a class="btn" href="tel:+38513011580">Naruči termin: 01 3011 580</a><a class="btn alt" href="#lice">Tretmani lica</a>
   </div>
   <svg viewBox="0 0 400 400" role="img" aria-label="Ogledalo, bočica i grana">
     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f7e6e2"/></linearGradient></defs>
@@ -75,15 +79,25 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
   </svg>
 </div></header>
 
-<section id="usluge" class="band"><div class="wrap">
-  <h2>Usluge</h2>
-  <div class="grid">
-    <div class="card"><h3>Lice</h3><p>Reviderm tretmani, čišćenje lica, VEGA anti-age, egzosomi, MD Prolift i masaže lica.</p></div>
-    <div class="card"><h3>Tijelo</h3><p>Masaže, piling, mršavljenje i Afrodita spa rituali.</p></div>
-    <div class="card"><h3>Depilacija</h3><p>Klasična i egipatska depilacija, elektroepilacija.</p></div>
-    <div class="card"><h3>Ruke, stopala i nokti</h3><p>Manikura, pedikura, trajni lak, geliranje i produžavanje noktiju.</p></div>
-    <div class="card"><h3>Obrve i trepavice</h3><p>Korekcija, bojanje i lash lift.</p></div>
+<section id="lice" class="band"><div class="wrap">
+  <h2>Tretmani lica</h2>
+  <p class="lead">Prije prvog tretmana radimo analizu lica REVIDERM analizatorom. Na temelju nje predlažemo tretman i kućnu njegu za vaš tip i stanje kože.</p>
+  <div class="grid face">
+    <div class="card"><h3>Analiza i čišćenje lica</h3><p>Analiza lica te klasično i medicinsko čišćenje (piling, mehaničko čišćenje, maska), samostalno ili uz AHA i mikrodermoabraziju.</p></div>
+    <div class="card"><h3>Posebni tretmani</h3><p>Ciljani REVIDERM tretmani: Age Prevention, Global Anti Aging, Anti OX, Hydro Infusion, Couperose, Neuro Sensitive, Purity za masnu i suhu kožu, OXY tretmani kisikom i REVI peel.</p></div>
+    <div class="card"><h3>VEGA anti-age</h3><p>Tretmani lica, vrata i dekoltea te kombinacije sa Skin Needlerom, mikrodermoabrazijom i ultrazvukom za lifting i konturiranje.</p></div>
+    <div class="card"><h3>Mikrodermoabrazija i microneedling</h3><p>Osnovni tretmani za sve tipove kože te Skin Needler i TRINITY boost u sinergiji s drugim tretmanima.</p></div>
+    <div class="card"><h3>Egzosomi</h3><p>Egzosomi uz Skin Needler, samostalno ili s mikrodermoabrazijom, za regeneraciju kože.</p></div>
+    <div class="card"><h3>MD Prolift</h3><p>Mikrostruja i cold laser: limfna drenaža lica, facial contour, mezoterapija i tretmani za bore, akne i ožiljke.</p></div>
+    <div class="card"><h3>Beauty break</h3><p>Brzi tretmani do 30 minuta za vlaženje, pore, detox ili svježinu kože.</p></div>
+    <div class="card"><h3>Oči, usne i dekolte</h3><p>Eye care, Lip care hydro, Décolleté Perfection i masaže lica OLA Signature i Master Lift.</p></div>
   </div>
+  <p><a class="btn" href="#cjenik">Cijene tretmana lica</a></p>
+</div></section>
+
+<section id="usluge" class="band" style="padding-top:0"><div class="wrap">
+  <h3>Ostale usluge</h3>
+  <p class="others">Njega tijela i Afrodita spa rituali · masaže i mršavljenje · klasična i egipatska depilacija · manikura, pedikura i nokti · obrve, trepavice i lash lift</p>
 </div></section>
 
 <section id="o-nama" class="band"><div class="wrap">
@@ -155,8 +169,8 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
     const items = data[tab].filter(x => !t || (x.n + ' ' + x.k).toLowerCase().includes(t));
     const groups = [];
     for (const x of items) { let g = groups.find(g => g.k === x.k); if (!g) groups.push(g = {k: x.k, a: []}); g.a.push(x); }
-    lista.innerHTML = groups.length ? groups.map(g =>
-      `<details${t ? ' open' : ''}><summary>${esc(g.k || 'Ostalo')}<span>${g.a.length}</span></summary><table class="price">${g.a.map(row[tab]).join('')}</table></details>`).join('')
+    lista.innerHTML = groups.length ? groups.map((g, i) =>
+      `${tab==='usluge' && !t && i===0 ? '<h3 class="gh">Tretmani lica</h3>' : ''}${tab==='usluge' && !t && g.k==='Tijelo – čišćenje i piling' ? '<h3 class="gh">Tijelo, depilacija, ruke i stopala</h3>' : ''}<details${t ? ' open' : ''}><summary>${esc(g.k || 'Ostalo')}<span>${g.a.length}</span></summary><table class="price">${g.a.map(row[tab]).join('')}</table></details>`).join('')
       : '<p>Nema rezultata za tu pretragu.</p>';
   };
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
