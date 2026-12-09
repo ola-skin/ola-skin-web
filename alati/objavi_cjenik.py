@@ -33,17 +33,49 @@ def slug(s):
     return re.sub(r"[^A-Z0-9]+", "_", s.upper()).strip("_")
 
 
+def broj(t):
+    return float(t.replace(".", "").replace(",", ".")) if re.search(r",\d+$", t) else float(t.replace(",", "."))
+
+
+def eur(v):
+    return f"{v:.2f}".replace(".", ",")
+
+
+def pakiranje(pak, cijena):
+    """'200 ml' -> ('200 ml', 'l', cijena po litri). Vraća neto količinu, jedinicu mjere i cijenu za jedinicu."""
+    t = pak.lower().replace("pcs", "kom").replace("pair", "par")
+    m = re.fullmatch(r"(?:(\d+)\s*x\s*)?([\d.,]+)\s*(ml|g|l|kg|kom|par)", t.strip())
+    if m:
+        n = int(m.group(1) or 1); q = broj(m.group(2)) * n; u = m.group(3)
+        if u in ("ml", "g"):
+            return pak, {"ml": "l", "g": "kg"}[u], eur(cijena / q * 1000)
+        if u in ("l", "kg"):
+            return pak, u, eur(cijena / q)
+        return pak, u, eur(cijena / q)
+    return pak, "kom", eur(cijena)  # set, kutija, pakiranje: cijena po komadu
+
+
 def citaj(vrsta):
+    """Čita podaci/*.csv (s kategorijom) i vraća (redovi za zakonski cjenik, redovi za web)."""
     with open(P("podaci", IZVOR[vrsta]), encoding="utf-8-sig", newline="") as f:
-        redovi = [r for r in csv.reader(f, delimiter=";") if any(c.strip() for c in r)]
-    n = len(ZAGLAVLJA[vrsta])
-    tijelo = []
-    for i, r in enumerate(redovi[1:], start=2):
-        r = [c.strip() for c in r]
-        if any(r[n:]):
-            sys.exit(f"podaci/{IZVOR[vrsta]} red {i}: previše stupaca (provjeri separator ';')")
-        tijelo.append((r + [""] * n)[:n])
-    return tijelo
+        dr = csv.DictReader(f, delimiter=";")
+        redovi = [{k: (v or "").strip() for k, v in r.items() if k} for r in dr if any((v or "").strip() for v in r.values() if isinstance(v, str))]
+    zak, web = [], []
+    for i, r in enumerate(redovi, start=2):
+        try:
+            c = broj(r["cijena"]); b = broj(r["bazna_cijena"] or r["cijena"])
+        except (KeyError, ValueError):
+            sys.exit(f"podaci/{IZVOR[vrsta]} red {i}: neispravna cijena")
+        if vrsta == "USLUGE":
+            zak.append([r["naziv"], eur(c), r.get("posebna_prodaja", ""), eur(b)])
+            web.append({"k": r.get("kategorija", ""), "n": r["naziv"], "c": eur(c), "b": eur(b), "p": r.get("posebna_prodaja", "")})
+        else:
+            neto, jm, jc = pakiranje(r.get("pakiranje", ""), c)
+            ean = r.get("ean", "")
+            zak.append([r["naziv"], r.get("sifra", ""), r.get("marka", ""), neto, jm, eur(c), r.get("posebna_prodaja", ""), jc, ean, ean, eur(b)])
+            web.append({"k": r.get("kategorija", ""), "n": r["naziv"], "m": r.get("marka", ""), "q": neto, "c": eur(c), "b": eur(b),
+                        "j": f"{jc} €/{jm}", "p": r.get("posebna_prodaja", "")})
+    return zak, web
 
 
 def u_csv(vrsta, tijelo):
@@ -60,8 +92,10 @@ def main():
     stanje = json.load(open(stanje_put, encoding="utf-8")) if os.path.exists(stanje_put) else {}
     sad = datetime.now(ZoneInfo("Europe/Zagreb"))
     promjena = False
+    webdata = {}
     for vrsta in ("USLUGE", "ROBA"):
-        tijelo = citaj(vrsta)
+        tijelo, web = citaj(vrsta)
+        webdata[vrsta] = web
         sadrzaj = u_csv(vrsta, tijelo)
         h = hashlib.sha256(sadrzaj.encode()).hexdigest()
         st = stanje.get(vrsta)
@@ -82,6 +116,7 @@ def main():
         stanje[vrsta] = {"hash": h, "datoteka": ime, "objavljeno": sad.isoformat(timespec="minutes")}
         promjena = True
         print(f"{vrsta}: objavljen novi cjenik {ime}")
+    json.dump({"usluge": webdata["USLUGE"], "roba": webdata["ROBA"]}, open(P("cjenik", "web.json"), "w", encoding="utf-8"), ensure_ascii=False)
     json.dump(stanje, open(stanje_put, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     stranice(stanje)
     return promjena

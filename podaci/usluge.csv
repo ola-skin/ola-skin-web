@@ -1,10 +1,174 @@
-naziv;cijena;posebna_prodaja;bazna_cijena
-Klasična manikura;20,00;;20,00
-Gel lak na rukama;30,00;;30,00
-Nadogradnja noktiju gelom;45,00;;45,00
-Medicinska pedikura;35,00;;35,00
-Tretman lica – osnovni;40,00;;40,00
-Oblikovanje i bojanje obrva;15,00;;15,00
-Lash lift s bojanjem;45,00;;45,00
-Depilacija – noge cijele;25,00;;25,00
-Dnevna šminka;35,00;;35,00
+kategorija;naziv;cijena;posebna_prodaja;bazna_cijena
+Obrve i trepavice;KOREKCIJA OBRVA;8,00;;8,00
+Obrve i trepavice;BOJANJE OBRVA ili TREPAVICA;9,00;;9,00
+Obrve i trepavice;BOJANJE OBRVA i TREPAVICA;16,00;;16,00
+Obrve i trepavice;LASH LIFT-LIFTING TREPAVICA s farbanjem;33,00;;33,00
+Tretmani lica, vrata i dekoltea (Reviderm);Analiza lica;30,00;;30,00
+Tretmani lica, vrata i dekoltea (Reviderm);Klasično čišćenje lica (piling + mehaničko čišćenje lica + maska);60,00;;60,00
+Tretmani lica, vrata i dekoltea (Reviderm);Klasično čišćenje lica uz AHA (nečista i aknasta koža);65,00;;65,00
+Tretmani lica, vrata i dekoltea (Reviderm);Klasično čišćenje lica s Mikrodermoabrazijom;120,00;;120,00
+Tretmani lica, vrata i dekoltea (Reviderm);Klasično čišćenje lica uz AHA i s Mikrodermoabrazijom (nečista i aknasta koža);125,00;;125,00
+Tretmani lica, vrata i dekoltea (Reviderm);Čišćenje lica u sklopu tretmana;40,00;;40,00
+Tretmani lica, vrata i dekoltea (Reviderm);OLA SIGNATURE masaža lica, vrata i dekoltea (opuštajuća i lifting masaža lica, vrata i dekoltea);80,00;;80,00
+Tretmani lica, vrata i dekoltea (Reviderm);MASTER LIFT masaža lica, vrata i dekoltea;100,00;;100,00
+Beauty break – brzi tretmani;Moisture beauty break - intenzivno vlaženje kože;55,00;;55,00
+Beauty break – brzi tretmani;Refining beauty break - brzo pročišćavanje pora;55,00;;55,00
+Beauty break – brzi tretmani;Relax beauty break – ubrzani detox program;55,00;;55,00
+Beauty break – brzi tretmani;Vitality beauty break – podizanje cirkulacije i glatkoće tena;55,00;;55,00
+Osnovni tretmani lica;Mikrodermoabrazija – osnovni tretman za sve tipove kože;90,00;;90,00
+Osnovni tretmani lica;Ultrazvuk 10 MHz– osnovni tretman za sve tipove kože;90,00;;90,00
+Njega dekoltea;Décolleté Perfection -mikrodermoabrazija i njega dekoltea;90,00;;90,00
+Posebni tretmani prema potrebama kože;Hydratation (podizanje cirkulacije i dubinsko vlaženje uz UZV i Hydrolage);120,00;;120,00
+Posebni tretmani prema potrebama kože;Age Prevention (tretman za regeneraciju kože, kod prvih znakova starenja, MDA uključena);120,00;;120,00
+Posebni tretmani prema potrebama kože;Global Anti Aging (za brzu i vidljivu revitalizaciju kože, MDA + UZV + Hydrolage);155,00;;155,00
+Posebni tretmani prema potrebama kože;Anti OX (za borbu protiv vanjskih i unutrašnjih utjecaja na kožu uz dubinsko vlaženje, MDA + UZV uključeni);140,00;;140,00
+Posebni tretmani prema potrebama kože;Anti OX s pH managementom (za PH regulaciju kožne barijere, MDA + UZV uključeni);140,00;;140,00
+Posebni tretmani prema potrebama kože;OXY III step (tretman kisikom bez uređaja);110,00;;110,00
+Posebni tretmani prema potrebama kože;OXY II step + MDA (tretman kisikom s uključenom MDA);155,00;;155,00
+Posebni tretmani prema potrebama kože;REVI peel – 1 premaz kiselina;50,00;;50,00
+Posebni tretmani prema potrebama kože;REVI peel Classic – tretman s 2 premaza kiselina bez uređaja;120,00;;120,00
+Posebni tretmani prema potrebama kože;REVI peel Intense – MDA + 2 premaza kiselina, uz dodatni MDA post tretman za 3-4 dana;175,00;;175,00
+Posebni tretmani prema potrebama kože;REVI peel Special – MDA+SN+2 premaza REVI peel+dodatni MDA post tretman za 2-3 dana;250,00;;250,00
+Posebni tretmani prema potrebama kože;Purity oleosa (tretiranje kože sa stalnim mašćenjem i punjenjem, AHA premaz + UZV + Detox Professional);120,00;;120,00
+Posebni tretmani prema potrebama kože;Purity Sicca (za dehidriranu kožu s povremenim lučenjem i nečistoćama, MDA+Detox Professional);120,00;;120,00
+Posebni tretmani prema potrebama kože;Couperose tretman (za kuperozu i rosaceeu 0, 1. i 2. stupnja, podizanje cirkulacije + UZV + Collagen Fleece);120,00;;120,00
+Posebni tretmani prema potrebama kože;Neuro Sensitive tretman (za reaktivnu kožu, UZV + Collagen Fleece);120,00;;120,00
+Posebni tretmani prema potrebama kože;Hydro Infusion tretman (za dubinsko vraćanje vlage i minimizaciju bora, MDA+Rebalance masaža+UZV);160,00;;160,00
+Posebni tretmani prema potrebama kože;RetA cell regeneration tretman (za zrelu kožu kojoj je potrebna regeneracija, MDA uključena + Hydrolage);135,00;;135,00
+Posebni tretmani prema potrebama kože;INTENZIVNA HIDRATACIJA – KURA 10 DANA (10 x ultrazvuk);700,00;;700,00
+Posebni tretmani prema potrebama kože;5 DAY COURSE (paket tretmana koji se može izvoditi svaki dan ili 1x tjedno ili kod održavanja 1x mjesečno. Paket se sastoji od: Global Anti age, Anti OX, Anti OX s pH managementom, OXY III step i Age prevention + mali pokloni iznenađenja;650,00;;650,00
+Komponente za tretmane u sinergiji;Mikrodermoabrazija (MDA) kao priprema uz drugu tehnologiju;60,00;;60,00
+Komponente za tretmane u sinergiji;Ultrazvuk Cell Jet kao priprema uz drugu tehnologiju;60,00;;60,00
+Komponente za tretmane u sinergiji;Skin Needler (SN);130,00;;130,00
+Komponente za tretmane u sinergiji;Mikrodermoabrazija + Skin Needler (MDA + SN);190,00;;190,00
+Komponente za tretmane u sinergiji;TRINITY boost (MDA + SN + Fibro6booster kućna njega);310,00;;310,00
+Tretmani za male zone;Hand MDA (tretman ruku s mikrodermoabrazijom, s učinkom hidratacije i izbjeljivanja);70,00;;70,00
+Tretmani za male zone;Hand REVI PEEL bez uređaja - kiseline;50,00;;50,00
+Tretmani za male zone;Eye care (tretman hidratacije zone oko očiju uz kolagen eye pads);30,00;;30,00
+Tretmani za male zone;Lip care hydro (tretman hidratacije usnica uz collagen i gips ili za održavanje fillera u usnicama);30,00;;30,00
+Beauty bricks – dodaci tretmanima;Prepeel phase - piling;15,00;;15,00
+Beauty bricks – dodaci tretmanima;Circulation - za sve pušačke i beživotne kože kojima treba dodatno potaknuti cirkulaciju;15,00;;15,00
+Beauty bricks – dodaci tretmanima;Collagen fleece maska - kolagenske trake sa 100% pročišćenim kolagenom za vidljiv lifting i hidrataciju lica;25,00;;25,00
+Beauty bricks – dodaci tretmanima;Hydrolage - maska za dubinsko vraćanje vlage u najdublje slojeve kože, lifting efekt i uklanjanje crvenila;40,00;;40,00
+Beauty bricks – dodaci tretmanima;Deep cleaning massage - AHA gel fluid mask + Skin refiner fluid;25,00;;25,00
+Beauty bricks – dodaci tretmanima;AHA keratolytic soft - 2 premaza AHA peeling lotion + masaža;25,00;;25,00
+Beauty bricks – dodaci tretmanima;Acid massage - rebalance masaža + Ph manager forte plus (za Ph balansiranje kožne barijere);25,00;;25,00
+Beauty bricks – dodaci tretmanima;Rebalance hydro massage - masaža algama - dubinska hidratacija;25,00;;25,00
+VEGA anti-age;VEGA tretman lica;130,00;;130,00
+VEGA anti-age;VEGA tretman vrata;115,00;;115,00
+VEGA anti-age;VEGA tretman dekoltea;115,00;;115,00
+VEGA anti-age;VEGA tretman lice + vrat;180,00;;180,00
+VEGA anti-age;VEGA tretman lice + vrat + dekolte;250,00;;250,00
+VEGA anti-age;VEGA Purity (MDA + VEGA lice + vrat);240,00;;240,00
+VEGA anti-age;Skin Lift (UZV + VEGA lice + vrat);240,00;;240,00
+VEGA anti-age;Volume & Contouring tretman (Skin Needler + VEGA lice+vrat);280,00;;280,00
+VEGA anti-age;VEGA Fibroboost (MDA + UZV + VEGA lice + vrat + Fibro6booster kućna njega);398,00;;398,00
+Egzosomi;EGZOSOMI (Skin Needler);300,00;;300,00
+Egzosomi;Mikrodermoabrazija + EGZOSOMI (Skin Needler);360,00;;360,00
+MD Prolift – mikrostruja i cold laser;Limfna drenaža lica 3 kruga;30,00;;30,00
+MD Prolift – mikrostruja i cold laser;Limfna drenaža lica 5 krugova;50,00;;50,00
+MD Prolift – mikrostruja i cold laser;Facial contour;80,00;;80,00
+MD Prolift – mikrostruja i cold laser;Mezoterapija lica;60,00;;60,00
+MD Prolift – mikrostruja i cold laser;Mezoterapija lica + Triple C cure - hiperpigmentacije;105,00;;105,00
+MD Prolift – mikrostruja i cold laser;Lines & Wrinkles / Acne / Scars;50,00;;50,00
+MD Prolift – mikrostruja i cold laser;Cold Laser;60,00;;60,00
+Ostalo;ELEKTROEPILACIJA 1 min;1,00;;1,00
+Ostalo;ELEKTROKOAGULACIJA 1 min (kapilare na licu/končaste bradavice);4,00;;4,00
+Tijelo – čišćenje i piling;ČIŠĆENJE LEĐA (piling+mehaničko čišćenje leđa+maska);75,00;;75,00
+Tijelo – čišćenje i piling;PILING TIJELA;25,00;;25,00
+Tijelo – čišćenje i piling;PILING PARCIJALNO;18,00;;18,00
+Masaža;MASAŽA RUKU;15,00;;15,00
+Masaža;ANTICELULITNA MASAŽA 30min;20,00;;20,00
+Masaža;PARCIJALNA MASAŽA 30min;20,00;;20,00
+Masaža;MASAŽA TIJELA 60min;40,00;;40,00
+Masaža;MADEROTERAPIJA masaža oklagijama;20,00;;20,00
+Klasična depilacija;DEPILACIJA NAUSNICA;7,00;;7,00
+Klasična depilacija;DEPILACIJA LICA;15,00;;15,00
+Klasična depilacija;DEPILACIJA PAZUHA;10,00;;10,00
+Klasična depilacija;DEPILACIJA TRBUHA;10,00;;10,00
+Klasična depilacija;DEPILACIJA LEĐA;20,00;;20,00
+Klasična depilacija;DEPILACIJA RUKU;18,00;;18,00
+Klasična depilacija;DEPILACIJA NOGU;30,00;;30,00
+Klasična depilacija;DEPILACIJA BIKINI ZONE;15,00;;15,00
+Klasična depilacija;BRAZILSKA DEPILACIJA;18,00;;18,00
+Klasična depilacija;DEPILACIJA POTKOLJENICA;15,00;;15,00
+Klasična depilacija;DEPILACIJA NATKOLJENICA;16,00;;16,00
+Klasična depilacija;DEPILACIJA POTKOLJENICA + BIKINI ZONA;27,00;;27,00
+Klasična depilacija;DEPILACIJA POTKOLJENICA + BRAZILKA;30,00;;30,00
+Klasična depilacija;DEPILACIJA NATKOLJENICA + BIKINI ZONA;27,00;;27,00
+Klasična depilacija;DEPILACIJA NATKOLJENICA + BRAZILKA;32,00;;32,00
+Klasična depilacija;DEPILACIJA NOGU + BIKINI ZONA;40,00;;40,00
+Klasična depilacija;DEPILACIJA NOGU + BRAZILKA;45,00;;45,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NAUSNICA;8,00;;8,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA LICA;18,00;;18,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA PAZUHA;15,00;;15,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA TRBUHA;15,00;;15,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA LEĐA;40,00;;40,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA RUKU;22,00;;22,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NOGU;50,00;;50,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA BIKINI;15,00;;15,00
+Egipatska depilacija;EGIPATSKA BRAZILSKA DEPILACIJA;20,00;;20,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA POTKOLJENICA;24,00;;24,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NATKOLJENICA;26,00;;26,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA POTKOLJENICA +EGIPATSKA BIKINI;35,00;;35,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA POTKOLJENICA + EGIPATSKA BRAZILKA;40,00;;40,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NATKOLJENICA + EGIPATSKA BIKINI;37,00;;37,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NATKOLJENICA + EGIPATSKA BRAZILKA;43,00;;43,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NOGU + EGIPATSKA BIKINI;60,00;;60,00
+Egipatska depilacija;EGIPATSKA DEPILACIJA NOGU + EGIPATSKA BRAZILKA;67,00;;67,00
+Mršavljenje;LIMFNA DRENAŽA aparativna;40,00;;40,00
+Mršavljenje;LIMFNA DRENAŽA aparativna kao dodatak tretmanu;30,00;;30,00
+Mršavljenje;ANTICELULITNA MASAŽA;20,00;;20,00
+Mršavljenje;MADEROTERAPIJA -masaža oklagijama;20,00;;20,00
+Mršavljenje;MADEROTERAPIJA + TERMO DEKA KOFEIN;33,00;;33,00
+Mršavljenje;TERMO DEKA KOFEIN – DETOX;20,00;;20,00
+Afrodita – preoblikovanje i detoksikacija tijela;TOPLI BW (cimet) 60min;35,00;;35,00
+Afrodita – preoblikovanje i detoksikacija tijela;PILING KAVA + TOPLI BW (cimet);45,00;;45,00
+Afrodita – preoblikovanje i detoksikacija tijela;TOPLI BW (cimet) S ANTICELULITNOM MASAŽOM;55,00;;55,00
+Afrodita – preoblikovanje i detoksikacija tijela;PILING KAVA + TOPLI BW (cimet) + ANTICELULITNA MASAŽA;65,00;;65,00
+Afrodita – preoblikovanje i detoksikacija tijela;LIPOLIT CC (kritični djelovi) + HLADNI BW (grapefruit/kofein) 60min;45,00;;45,00
+Afrodita – preoblikovanje i detoksikacija tijela;PILING KAVA + LIPOLIT CC + HLADNI BW;55,00;;55,00
+Afrodita – preoblikovanje i detoksikacija tijela;LIPOLIT CC + HLADNI BW + ANTICELULITNA MASAŽA;65,00;;65,00
+Afrodita – preoblikovanje i detoksikacija tijela;PILING KAVA + LIPOLIT CC + HLADNI BW + ANTICELULITNA MASAŽA;75,00;;75,00
+Afrodita – preoblikovanje i detoksikacija tijela;DETOX TIJELA S MASKOM OD MORSKIH ALGI 60min;40,00;;40,00
+Afrodita – preoblikovanje i detoksikacija tijela;LIPO DETOX - Lipolit CC + BW (cimet ili grapefruit/kofein krema) + Drenažna masažna krema;55,00;;55,00
+Afrodita – preoblikovanje i detoksikacija tijela;LIPO DETOX + ANTICELULITNA MASAŽA;65,00;;65,00
+Art of Spa – Afrodita;ANTI STRESS MEDITERRANEAN RITUAL (piling mediteran+BWmaska od algi i morskog mulja+mediteran balzam);75,00;;75,00
+Art of Spa – Afrodita;KLEOPATRIN RITUAL - zrela i suha koža (piling med + BW maska med + maslac med);65,00;;65,00
+Art of Spa – Afrodita;SWEET CHOCOTELLA RITUAL ( čokoladni piling + čokoladni maslac);40,00;;40,00
+Art of Spa – Afrodita;RITUAL ČOKOLADNI RAJ (čokoladni piling + masaža tijela čokoladnim uljem);60,00;;60,00
+Art of Spa – Afrodita;ZEN GREEN TEA RITUAL (piling zeleni čaj + BW maska zeleni čaj + maslac zeleni čaj);70,00;;70,00
+Art of Spa – Afrodita;MASAŽA LICA + MASKA OD GLINE AFRODITA;55,00;;55,00
+Art of Spa – Afrodita;MASAŽA LICA + MASKA OD GLINE AFRODITA + MASAŽA RUKU;65,00;;65,00
+Art of Spa – Afrodita;MASAŽA LICA + MASKA OD GLINE AFRODITA kao dodatak SPA tretmanu;30,00;;30,00
+Art of Spa – Afrodita;MASAŽA LICA + MASKA OD GLINE AFRODITA + MASAŽA RUKU kao dodatak SPA tretmanu;40,00;;40,00
+Njega stopala;LAKIRANJE (njega stopala);10,00;;10,00
+Njega stopala;FRANCUSKA MANIKURA LAKOM (njega stopala);12,00;;12,00
+Njega stopala;PARAFINSKA NJEGA STOPALA;10,00;;10,00
+Njega stopala;TRAJNI LAK NOGE;20,00;;20,00
+Njega stopala;PEDIKURA KOZMETIČKA S LAKIRANJEM;35,00;;35,00
+Njega stopala;PEDIKURA KOZMETIČKA + FRANCUSKA MANIKURA LAKOM;43,00;;43,00
+Njega stopala;PEDIKURA KOZMETIČKA + PARAFIN;41,00;;41,00
+Njega stopala;PEDIKURA KOZMETIČKA + TRAJNI LAK;41,00;;41,00
+Njega stopala;PEDIKURA KOZMETIČKA +TRAJNI LAK + PARAFIN;47,00;;47,00
+Njega stopala;PEDIKURA KOZMETIČKA PARCIJALNA;20,00;;20,00
+Njega stopala;PREMIUM OLA PEDIKURA (odabir morske soli + pedikura + masaža stopala 20min + parafinska kupka);70,00;;70,00
+Njega stopala;PREMIUM OLA PEDIKURA + TRAJNI LAK;80,00;;80,00
+Njega ruku;LAKIRANJE (njega ruku);10,00;;10,00
+Njega ruku;FRANCUSKA MANIKURA LAKOM (njega ruku);12,00;;12,00
+Njega ruku;PARAFINKSA NJEGA RUKU + PILING;14,00;;14,00
+Njega ruku;MANIKURA;20,00;;20,00
+Njega ruku;MANIKURA + FRANCUSKA MANIKURA LAKOM;29,00;;29,00
+Njega ruku;MANIKURA + PARAFINSKA NJEGA RUKU;30,00;;30,00
+Njega ruku;MANIKURA + MASAŽA RUKU;30,00;;30,00
+Nokti;TRAJNI LAK;32,00;;32,00
+Nokti;SKIDANJE TRAJNOG LAKA S MANIKUROM;25,00;;25,00
+Nokti;GELIRANJE PRIRODNIH NOKTIJU;44,00;;44,00
+Nokti;GELIRANJE PRIRODNIH NOKTIJU + trajna francuska/gel u boji;45,00;;45,00
+Nokti;PRODUŽAVANJE NOKTIJU ŠABLONOM;47,00;;47,00
+Nokti;PRODUŽAVANJE NOKTIJU ŠABLONOM + trajna francuska manikura/gel u boji;48,00;;48,00
+Nokti;NJEGA GELA;39,00;;39,00
+Nokti;NJEGA GELA + trajna francuska manikura/gel u boji;40,00;;40,00
+Nokti;POLUNJEGA;25,00;;25,00
+Nokti;POPRAVAK NOKTA;5,00;;5,00
+Nokti;SKIDANJE GELA S MANIKUROM;30,00;;30,00

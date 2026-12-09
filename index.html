@@ -37,6 +37,14 @@ h2{font-size:clamp(32px,4vw,44px);color:var(--wine)}
 .price td:last-child{text-align:right;white-space:nowrap;font-weight:500}
 .price small{display:block;color:var(--muted);font-size:13px;font-weight:400}
 .note{font-size:14px;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.tabs button{font:inherit;padding:10px 22px;border-radius:40px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);cursor:pointer;min-height:44px}
+.tabs button[aria-selected=true]{background:var(--wine);color:#fff}
+.tabs input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 18px;border-radius:40px;border:1.5px solid #e2c6c1;background:#fff;min-height:44px}
+details{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:14px 18px;font-family:Marcellus,serif;font-size:19px;color:var(--wine);list-style-position:inside}
+summary span{font-family:Jost,sans-serif;font-size:14px;color:var(--muted);margin-left:6px}
+details .price{border-radius:0}
 .dark{background:var(--wine);color:#fbeff0}
 .dark h2{color:#fff}.dark a{color:#ffd0d8}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
@@ -69,53 +77,70 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 <section id="usluge" class="band"><div class="wrap">
   <h2>Usluge</h2>
   <div class="grid">
-    <div class="card"><h3>Nokti</h3><p>Manikura, gel lak, nadogradnja i medicinska pedikura.</p></div>
-    <div class="card"><h3>Lice</h3><p>Tretmani čišćenja i njege prilagođeni vašem tipu kože.</p></div>
-    <div class="card"><h3>Obrve i trepavice</h3><p>Oblikovanje, bojanje i lash lift.</p></div>
-    <div class="card"><h3>Depilacija i šminka</h3><p>Depilacija voskom te dnevna i svečana šminka.</p></div>
+    <div class="card"><h3>Lice</h3><p>Reviderm tretmani, čišćenje lica, VEGA anti-age, egzosomi, MD Prolift i masaže lica.</p></div>
+    <div class="card"><h3>Tijelo</h3><p>Masaže, piling, mršavljenje i Afrodita spa rituali.</p></div>
+    <div class="card"><h3>Depilacija</h3><p>Klasična i egipatska depilacija, elektroepilacija.</p></div>
+    <div class="card"><h3>Ruke, stopala i nokti</h3><p>Manikura, pedikura, trajni lak, geliranje i produžavanje noktiju.</p></div>
+    <div class="card"><h3>Obrve i trepavice</h3><p>Korekcija, bojanje i lash lift.</p></div>
   </div>
 </div></section>
 
 <section id="cjenik" class="band" style="background:var(--blush)"><div class="wrap">
   <h2>Cjenik</h2>
-  <div class="cols">
-    <div><h3>Usluge</h3><table class="price" id="t-usluge"><tr><td>Učitavanje…</td></tr></table></div>
-    <div><h3>Proizvodi</h3><table class="price" id="t-roba"><tr><td>Učitavanje…</td></tr></table></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-t="usluge" aria-selected="true">Usluge</button>
+    <button role="tab" data-t="roba" aria-selected="false">Proizvodi</button>
+    <input id="q" type="search" placeholder="Pretraži cjenik…" aria-label="Pretraži cjenik">
   </div>
-  <p class="note">Cijene su u eurima s PDV-om. Uz svaku cijenu navedena je i bazna cijena.
-  Strojno čitljivi cjenici i arhiva: <a href="cjenik/">cjenik robe i usluga</a> · <a href="cjenik/arhiva/">arhiva</a></p>
+  <div id="lista"><p>Učitavanje cjenika…</p></div>
+  <p class="note">Sve su cijene u eurima s PDV-om. Uz svaku cijenu navedena je bazna cijena: za usluge cijena na dan 10.9.2026., za kozmetičke proizvode cijena na dan 2.5.2025.
+  Strojno čitljivi cjenici: <a href="cjenik/">cjenik robe i usluga</a> · <a href="cjenik/arhiva/">arhiva cjenika</a></p>
 </div></section>
 
 <section id="kontakt" class="band dark"><div class="wrap">
   <h2>Kontakt i radno vrijeme</h2>
   <div class="cols">
-    <div><h3>Adresa</h3><p>Ulica i broj<br>Grad</p></div>
+    <div><h3>Adresa</h3><p>Studio ljepote OLA<br>Cernička 19<br>10000 Zagreb</p></div>
     <div><h3>Narudžbe</h3><p>Telefon: upisati<br>E-pošta: upisati<br>Instagram: upisati</p></div>
     <div><h3>Radno vrijeme</h3><p>Pon – pet: upisati<br>Subota: upisati<br>Nedjelja: zatvoreno</p></div>
   </div>
 </div></section>
 
-<footer>© <span id="g"></span> Studio ljepote OLA · <a href="cjenik/">Cjenik</a></footer>
+<section class="band" style="padding-block:32px"><div class="wrap note">
+  <p><b>Prigovori potrošača (članak 8. Zakona o zaštiti potrošača):</b> prigovor nam možete dostaviti pisanim putem na adresu BEMAKO d.o.o., Nova cesta 19, 10000 Zagreb, ili e-poštom na bemako.doo@gmail.com. Knjiga primjedbi i pohvala nalazi se u poslovnom prostoru.</p>
+</div></section>
+<footer>© <span id="g"></span> BEMAKO d.o.o., OIB 79124303726 · Studio ljepote OLA, Cernička 19, Zagreb · <a href="cjenik/">Cjenik</a></footer>
 
 <script>
 {
   document.getElementById('g').textContent = new Date().getFullYear();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const parse = t => t.trim().split(/\r?\n/).slice(1).map(l => l.split(';'));
-  const load = async (url, id, row) => {
-    const el = document.getElementById(id);
-    try {
-      const r = await fetch(url, {cache: 'no-cache'});
-      if (!r.ok) throw 0;
-      const rows = parse(await r.text());
-      el.innerHTML = rows.length ? rows.map(row).join('') : '<tr><td>Nema stavki.</td></tr>';
-    } catch (e) { el.innerHTML = `<tr><td>Cjenik trenutno nije dostupan. <a href="cjenik/">Otvori cjenik</a></td></tr>`; }
-  };
+  let data = null, tab = 'usluge';
+  const lista = document.getElementById('lista'), q = document.getElementById('q');
   const sale = s => s ? ` · ${esc(s)}` : '';
-  load('cjenik/usluge.csv', 't-usluge', c =>
-    `<tr><td>${esc(c[0])}<small>Bazna cijena ${esc(c[3])} €${sale(c[2])}</small></td><td>${esc(c[1])} €</td></tr>`);
-  load('cjenik/roba.csv', 't-roba', c =>
-    `<tr><td>${esc(c[2])} ${esc(c[0])}, ${esc(c[3])} ${esc(c[4])}<small>Cijena po jedinici mjere ${esc(c[7])} € · bazna ${esc(c[10])} €${sale(c[6])}</small></td><td>${esc(c[5])} €</td></tr>`);
+  const row = {
+    usluge: x => `<tr><td>${esc(x.n)}<small>Bazna cijena ${esc(x.b)} €${sale(x.p)}</small></td><td>${esc(x.c)} €</td></tr>`,
+    roba: x => `<tr><td>${esc(x.m)} ${esc(x.n)}, ${esc(x.q)}<small>${esc(x.j)} · bazna ${esc(x.b)} €${sale(x.p)}</small></td><td>${esc(x.c)} €</td></tr>`
+  };
+  const draw = () => {
+    if (!data) return;
+    const t = q.value.trim().toLowerCase();
+    const items = data[tab].filter(x => !t || (x.n + ' ' + x.k).toLowerCase().includes(t));
+    const groups = [];
+    for (const x of items) { let g = groups.find(g => g.k === x.k); if (!g) groups.push(g = {k: x.k, a: []}); g.a.push(x); }
+    lista.innerHTML = groups.length ? groups.map(g =>
+      `<details${t ? ' open' : ''}><summary>${esc(g.k || 'Ostalo')}<span>${g.a.length}</span></summary><table class="price">${g.a.map(row[tab]).join('')}</table></details>`).join('')
+      : '<p>Nema rezultata za tu pretragu.</p>';
+  };
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    tab = b.dataset.t;
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    draw();
+  }));
+  q.addEventListener('input', draw);
+  fetch('cjenik/web.json', {cache: 'no-cache'}).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .then(d => { data = d; draw(); })
+    .catch(() => { lista.innerHTML = '<p>Cjenik trenutno nije dostupan. <a href="cjenik/">Otvori strojno čitljivi cjenik</a></p>'; });
 }
 </script>
 </body>

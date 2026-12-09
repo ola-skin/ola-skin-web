@@ -1,8 +1,14 @@
 # Kako promijeniti cijene
 
-1. Otvori `podaci/usluge.csv` ili `podaci/roba.csv` (na GitHubu: klikni datoteku pa olovku za uređivanje).
-2. Promijeni cijenu. Stupci su odvojeni znakom `;`. Decimale pišu se zarezom (npr. `22,00`).
+Cijene se vode u dvije tablice:
+- `podaci/usluge.csv`: kategorija; naziv; cijena; posebna_prodaja; bazna_cijena
+- `podaci/roba.csv`: kategorija; naziv; sifra; marka; pakiranje; cijena; posebna_prodaja; bazna_cijena; ean
+
+1. Na GitHubu otvori datoteku i klikni olovku (Edit).
+2. Promijeni cijenu. Stupci su odvojeni znakom `;`, decimale zarezom (npr. `22,00`). Baznu cijenu ne mijenjaj.
+   Za akciju upiši naziv akcije u stupac `posebna_prodaja` (npr. `Božićni popust`).
 3. Klikni **Commit changes**.
 
-Za minutu-dvije robot sam objavi novi cjenik s propisanim imenom, a stari prebaci u arhivu (`/cjenik/arhiva/`).
+Za minutu-dvije robot objavi novi zakonski cjenik (CSV, UTF-8, `;`) s propisanim imenom, stari premjesti u `/cjenik/arhiva/`,
+a cijene na stranici se same osvježe. Cijena za jedinicu mjere (€/l, €/kg, €/kom) računa se automatski iz pakiranja.
 Ako se cijene ne mijenjaju, ne treba raditi ništa. Promjenu objavi najkasnije do 11:00 na dan kad nova cijena počinje vrijediti.
