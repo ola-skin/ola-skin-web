@@ -1,0 +1,12 @@
+{
+  "USLUGE": {
+    "hash": "68f5f9f6b36e27afbd861b82ae643f149cb80c011726652b0a510206583c6f6a",
+    "datoteka": "OIB_UPISATI_SALON_ADRESA_UPISATI_PM01_USLUGE_0001_20261209_1805.csv",
+    "objavljeno": "2026-12-09T18:05+01:00"
+  },
+  "ROBA": {
+    "hash": "059348a2d0074aee56b77a43d7ebe2ded8bdc76bf51a42a45def7781fb43e23c",
+    "datoteka": "OIB_UPISATI_SALON_ADRESA_UPISATI_PM01_ROBA_0001_20261209_1805.csv",
+    "objavljeno": "2026-12-09T18:05+01:00"
+  }
+}

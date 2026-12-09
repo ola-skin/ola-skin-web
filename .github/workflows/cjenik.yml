@@ -1,0 +1,21 @@
+name: Objava cjenika
+on:
+  push:
+    paths: ['podaci/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  objavi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 alati/objavi_cjenik.py
+      - run: |
+          git config user.name "cjenik-bot"
+          git config user.email "cjenik-bot@users.noreply.github.com"
+          git add cjenik
+          git diff --cached --quiet || git commit -m "Objava cjenika $(TZ=Europe/Zagreb date '+%d.%m.%Y. %H:%M')"
+          git push

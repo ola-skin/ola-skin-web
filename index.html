@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio ljepote OLA</title>
+<meta name="claude:search" content="Nacrt web stranice za studio ljepote: usluge, cjenik usluga i proizvoda učitan iz CSV datoteka, kontakt i radno vrijeme. Rozi i vinski tonovi, ilustracija ogledala.">
+<meta name="description" content="Studio ljepote OLA – njega lica, nokti, obrve i trepavice. Cjenik usluga i proizvoda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6f4;--blush:#f2d6d1;--wine:#6b1f35;--ink:#2a1418;--muted:#6e5257;--acc:#d9546b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+a{color:var(--wine)}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:rgba(251,246,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid #eadcd8}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:Marcellus,serif;font-size:22px;font-weight:400;margin-right:auto;color:var(--wine)}
+nav a{text-decoration:none;color:var(--ink);padding:8px 0}
+.hero{background:var(--blush)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);color:var(--wine)}
+.hero p{font-size:19px;max-width:30em;color:var(--muted)}
+.btn{display:inline-block;background:var(--wine);color:#fff;text-decoration:none;padding:13px 26px;border-radius:40px;margin-top:10px}
+.btn.alt{background:transparent;color:var(--wine);border:1.5px solid var(--wine);margin-left:8px}
+.hero svg{width:100%;height:auto;max-height:460px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.card{background:#fff;border-radius:18px;padding:24px}
+.card h3{font-size:22px;color:var(--wine)}
+.card p{margin:0;color:var(--muted)}
+h2{font-size:clamp(32px,4vw,44px);color:var(--wine)}
+.price{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}
+.price td{padding:14px 18px;border-bottom:1px solid #f0e4e1}
+.price td:last-child{text-align:right;white-space:nowrap;font-weight:500}
+.price small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.note{font-size:14px;color:var(--muted)}
+.dark{background:var(--wine);color:#fbeff0}
+.dark h2{color:#fff}.dark a{color:#ffd0d8}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:center}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:300px}}
+@media(prefers-reduced-motion:no-preference){.hero svg .leaf{transform-origin:200px 330px;animation:sway 6s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(3deg)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>OLA</b><a href="#usluge">Usluge</a><a href="#cjenik">Cjenik</a><a href="#kontakt">Kontakt</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Studio ljepote OLA</h1>
+    <p>Njega lica, uređeni nokti, obrve i trepavice. Mirno mjesto u kojem se posvećujemo samo vama.</p>
+    <a class="btn" href="#kontakt">Naruči termin</a><a class="btn alt" href="#cjenik">Cjenik</a>
+  </div>
+  <svg viewBox="0 0 400 400" role="img" aria-label="Ogledalo, bočica i grana">
+    <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#f7e6e2"/></linearGradient></defs>
+    <ellipse cx="200" cy="360" rx="170" ry="16" fill="#e5bcb5"/>
+    <path d="M90 350V170a110 110 0 0 1 220 0v180z" fill="#6b1f35"/>
+    <path d="M108 350V172a92 92 0 0 1 184 0v178z" fill="url(#g)"/>
+    <path d="M140 120a70 70 0 0 1 40-26" stroke="#fff" stroke-width="10" stroke-linecap="round" fill="none" opacity=".9"/>
+    <text x="200" y="245" text-anchor="middle" font-family="Marcellus,serif" font-size="64" fill="#6b1f35">OLA</text>
+    <g class="leaf" fill="none" stroke="#b85a6a" stroke-width="3"><path d="M300 350c-10-70 10-140 60-190"/><g fill="#d9546b" stroke="none"><ellipse cx="340" cy="190" rx="16" ry="7" transform="rotate(-50 340 190)"/><ellipse cx="320" cy="240" rx="16" ry="7" transform="rotate(-30 320 240)"/><ellipse cx="308" cy="290" rx="16" ry="7" transform="rotate(-15 308 290)"/></g></g>
+    <rect x="52" y="290" width="44" height="60" rx="8" fill="#d9546b"/><rect x="62" y="262" width="24" height="30" rx="4" fill="#2a1418"/><rect x="58" y="300" width="8" height="40" rx="4" fill="#fff" opacity=".45"/>
+  </svg>
+</div></header>
+
+<section id="usluge" class="band"><div class="wrap">
+  <h2>Usluge</h2>
+  <div class="grid">
+    <div class="card"><h3>Nokti</h3><p>Manikura, gel lak, nadogradnja i medicinska pedikura.</p></div>
+    <div class="card"><h3>Lice</h3><p>Tretmani čišćenja i njege prilagođeni vašem tipu kože.</p></div>
+    <div class="card"><h3>Obrve i trepavice</h3><p>Oblikovanje, bojanje i lash lift.</p></div>
+    <div class="card"><h3>Depilacija i šminka</h3><p>Depilacija voskom te dnevna i svečana šminka.</p></div>
+  </div>
+</div></section>
+
+<section id="cjenik" class="band" style="background:var(--blush)"><div class="wrap">
+  <h2>Cjenik</h2>
+  <div class="cols">
+    <div><h3>Usluge</h3><table class="price" id="t-usluge"><tr><td>Učitavanje…</td></tr></table></div>
+    <div><h3>Proizvodi</h3><table class="price" id="t-roba"><tr><td>Učitavanje…</td></tr></table></div>
+  </div>
+  <p class="note">Cijene su u eurima s PDV-om. Uz svaku cijenu navedena je i bazna cijena.
+  Strojno čitljivi cjenici i arhiva: <a href="cjenik/">cjenik robe i usluga</a> · <a href="cjenik/arhiva/">arhiva</a></p>
+</div></section>
+
+<section id="kontakt" class="band dark"><div class="wrap">
+  <h2>Kontakt i radno vrijeme</h2>
+  <div class="cols">
+    <div><h3>Adresa</h3><p>Ulica i broj<br>Grad</p></div>
+    <div><h3>Narudžbe</h3><p>Telefon: upisati<br>E-pošta: upisati<br>Instagram: upisati</p></div>
+    <div><h3>Radno vrijeme</h3><p>Pon – pet: upisati<br>Subota: upisati<br>Nedjelja: zatvoreno</p></div>
+  </div>
+</div></section>
+
+<footer>© <span id="g"></span> Studio ljepote OLA · <a href="cjenik/">Cjenik</a></footer>
+
+<script>
+{
+  document.getElementById('g').textContent = new Date().getFullYear();
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const parse = t => t.trim().split(/\r?\n/).slice(1).map(l => l.split(';'));
+  const load = async (url, id, row) => {
+    const el = document.getElementById(id);
+    try {
+      const r = await fetch(url, {cache: 'no-cache'});
+      if (!r.ok) throw 0;
+      const rows = parse(await r.text());
+      el.innerHTML = rows.length ? rows.map(row).join('') : '<tr><td>Nema stavki.</td></tr>';
+    } catch (e) { el.innerHTML = `<tr><td>Cjenik trenutno nije dostupan. <a href="cjenik/">Otvori cjenik</a></td></tr>`; }
+  };
+  const sale = s => s ? ` · ${esc(s)}` : '';
+  load('cjenik/usluge.csv', 't-usluge', c =>
+    `<tr><td>${esc(c[0])}<small>Bazna cijena ${esc(c[3])} €${sale(c[2])}</small></td><td>${esc(c[1])} €</td></tr>`);
+  load('cjenik/roba.csv', 't-roba', c =>
+    `<tr><td>${esc(c[2])} ${esc(c[0])}, ${esc(c[3])} ${esc(c[4])}<small>Cijena po jedinici mjere ${esc(c[7])} € · bazna ${esc(c[10])} €${sale(c[6])}</small></td><td>${esc(c[5])} €</td></tr>`);
+}
+</script>
+</body>
+</html>
