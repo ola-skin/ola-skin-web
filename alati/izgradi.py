@@ -53,7 +53,7 @@ def main():
         sadrzaj = open(P("src", "stranice", ime + ".html"), encoding="utf-8").read()
         if "{{DATOTEKE}}" in sadrzaj:
             sadrzaj = sadrzaj.replace("{{DATOTEKE}}", datoteke())
-        n = "".join(f'<a href="{h}"{" aria-current=page" if h == put else ""}>{t}</a>' for h, t in nav)
+        n = "".join(f'<li><a href="{h}"{" aria-current=page" if h == put else ""}>{t}</a></li>' for h, t in nav)
         skripta = '<script src="/cjenik.js?v=2"></script>' if ime == "cjenik" else ""
         v = hashlib.md5(open(P("stil.css"), "rb").read()).hexdigest()[:8]
         out = (sablon.replace('href="/stil.css"', f'href="/stil.css?v={v}"').replace("{{NASLOV}}", naslov).replace("{{OPIS}}", opis).replace("{{PUT}}", put)

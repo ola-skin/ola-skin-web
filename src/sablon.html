@@ -12,7 +12,15 @@
 <meta name="theme-color" content="#52081c">
 </head>
 <body>
-<nav><div class="wrap"><b><a href="/" aria-label="Studio ljepote OLA – naslovna"><img src="/slike/logo.png" alt="Olá" width="421" height="180"></a></b>{{NAV}}</div></nav>
+<header class="top"><div class="top-in">
+  <details class="menu">
+    <summary aria-label="Otvori izbornik"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-l">Izbornik</span></summary>
+    <nav class="menu-p" aria-label="Glavni izbornik"><ul>{{NAV}}</ul>
+      <p class="menu-c"><a href="tel:+38513011580">01 3011 580</a><br>Cernička 19, Zagreb</p></nav>
+  </details>
+  <a class="logo" href="/" aria-label="Studio ljepote OLA – naslovna"><img src="/slike/logo.png" alt="Olá" width="421" height="180"></a>
+  <a class="call" href="tel:+38513011580">Naruči termin</a>
+</div></header>
 <main>
 {{SADRZAJ}}
 </main>
@@ -22,7 +30,7 @@
   <div><h3>Radno vrijeme</h3><p>Pon – pet: 7 – 21 h<br>Subota: 9 – 14 h</p></div>
 </div></section>
 <footer>© <span id="g">2026</span> BEMAKO d.o.o., OIB 79124303726 · Studio ljepote OLA, Cernička 19, Zagreb · <a href="/cjenik/">Cjenik</a> · <a href="/kontakt/">Kontakt</a> · <a href="/pravila-privatnosti/">Pravila privatnosti</a> · <a href="/politika-kolacica/">Kolačići</a></footer>
-<script>document.getElementById('g').textContent=new Date().getFullYear()</script>
+<script>{document.getElementById('g').textContent=new Date().getFullYear();const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})}</script>
 {{SKRIPTA}}
 </body>
 </html>

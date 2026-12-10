@@ -6,13 +6,21 @@
 <title>O nama – Studio ljepote OLA, Zagreb</title>
 <meta name="description" content="Studio ljepote OLA, REVIDERM centar za njegu lica u Zagrebu od 2005. Upoznajte naš tim.">
 <link rel="canonical" href="https://ola-skin.com/o-nama/">
-<link rel="stylesheet" href="/stil.css?v=072e923a">
+<link rel="stylesheet" href="/stil.css?v=ce14b7d0">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/slike/apple-touch-icon.png">
 <meta name="theme-color" content="#52081c">
 </head>
 <body>
-<nav><div class="wrap"><b><a href="/" aria-label="Studio ljepote OLA – naslovna"><img src="/slike/logo.png" alt="Olá" width="421" height="180"></a></b><a href="/njega-lica/">Tretmani lica</a><a href="/usluge/">Ostale usluge</a><a href="/o-nama/" aria-current=page>O nama</a><a href="/cjenik/">Cjenik</a><a href="/kontakt/">Kontakt</a></div></nav>
+<header class="top"><div class="top-in">
+  <details class="menu">
+    <summary aria-label="Otvori izbornik"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-l">Izbornik</span></summary>
+    <nav class="menu-p" aria-label="Glavni izbornik"><ul><li><a href="/">Naslovna</a></li><li><a href="/njega-lica/">Tretmani lica</a></li><li><a href="/usluge/">Ostale usluge</a></li><li><a href="/o-nama/" aria-current=page>O nama</a></li><li><a href="/cjenik/">Cjenik</a></li><li><a href="/kontakt/">Kontakt</a></li></ul>
+      <p class="menu-c"><a href="tel:+38513011580">01 3011 580</a><br>Cernička 19, Zagreb</p></nav>
+  </details>
+  <a class="logo" href="/" aria-label="Studio ljepote OLA – naslovna"><img src="/slike/logo.png" alt="Olá" width="421" height="180"></a>
+  <a class="call" href="tel:+38513011580">Naruči termin</a>
+</div></header>
 <main>
 <header class="page-h band"><div class="wrap"><h1>O nama</h1><p>Studio ljepote OLA, REVIDERM centar za njegu lica u Zagrebu od 2005.</p></div></header>
 
@@ -46,7 +54,7 @@
   <div><h3>Radno vrijeme</h3><p>Pon – pet: 7 – 21 h<br>Subota: 9 – 14 h</p></div>
 </div></section>
 <footer>© <span id="g">2026</span> BEMAKO d.o.o., OIB 79124303726 · Studio ljepote OLA, Cernička 19, Zagreb · <a href="/cjenik/">Cjenik</a> · <a href="/kontakt/">Kontakt</a> · <a href="/pravila-privatnosti/">Pravila privatnosti</a> · <a href="/politika-kolacica/">Kolačići</a></footer>
-<script>document.getElementById('g').textContent=new Date().getFullYear()</script>
+<script>{document.getElementById('g').textContent=new Date().getFullYear();const m=document.querySelector('.menu');document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.open=false;m.querySelector('summary').focus()}})}</script>
 
 </body>
 </html>
