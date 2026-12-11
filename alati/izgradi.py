@@ -8,13 +8,13 @@ P = lambda *a: os.path.join(ROOT, *a)
 
 STRANICE = [  # (datoteka u src/stranice, put, naslov, opis)
     ("index", "/", "Studio ljepote OLA – tretmani lica, Zagreb",
-     "Studio ljepote OLA, Cernička 19, Zagreb – REVIDERM tretmani lica od 2005.: analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tel. 01 3011 580."),
+     "Studio ljepote OLA, Cernička 19, Zagreb – od 2005., REVIDERM specijalistički centar od 2021.: tretmani lica, analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tel. 01 3011 580."),
     ("njega-lica", "/njega-lica/", "Tretmani lica – Studio ljepote OLA, Zagreb",
      "REVIDERM tretmani lica u Zagrebu: analiza kože, čišćenje lica, posebni tretmani, VEGA anti-age, egzosomi, mikrodermoabrazija, microneedling, MD Prolift."),
     ("usluge", "/usluge/", "Ostale usluge – Studio ljepote OLA, Zagreb",
      "Njega tijela, Afrodita rituali, masaže, depilacija, manikura, pedikura, nokti, obrve i trepavice u Studiju ljepote OLA, Cernička 19, Zagreb."),
     ("o-nama", "/o-nama/", "O nama – Studio ljepote OLA, Zagreb",
-     "Studio ljepote OLA, REVIDERM centar za njegu lica u Zagrebu od 2005. Upoznajte naš tim."),
+     "Studio ljepote OLA u Zagrebu od 2005., službeni REVIDERM specijalistički centar od 2021. Upoznajte naš tim."),
     ("cjenik", "/cjenik/", "Cjenik – Studio ljepote OLA, Zagreb",
      "Cjenik usluga i REVIDERM proizvoda Studija ljepote OLA s baznim cijenama te strojno čitljivi cjenici i arhiva."),
     ("pravila-privatnosti", "/pravila-privatnosti/", "Pravila privatnosti – Studio ljepote OLA",
