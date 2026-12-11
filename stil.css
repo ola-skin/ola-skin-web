@@ -145,3 +145,10 @@ details.menu{overflow:visible;background:none;margin:0;border-radius:0}
 details.menu{border:0}
 .hint{color:var(--muted)}
 .arch{box-shadow:none}
+.hero-img{margin:0;max-width:420px;width:100%;justify-self:center;line-height:0}
+.hero-img img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;display:block;border-radius:2px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.page-h .hero-img{max-width:320px}
+.feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:center;margin:48px 0 32px}
+.feature .hero-img{max-width:380px}
+@media(max-width:760px){.hero .hero-img{max-width:300px}.split,.feature{grid-template-columns:1fr}.page-h .hero-img{display:none}.feature .hero-img{max-width:300px}}
