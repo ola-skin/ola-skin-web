@@ -1,12 +1,26 @@
 {
   "USLUGE": {
-    "hash": "97ee277023bc14a0f69d61381f3cfb2ef58e03fa90d87dc1303f6b6651957619",
-    "datoteka": "79124303726_SALON_CERNICKA_19_ZAGREB_OLA_USLUGE_0001_20261209_1818.csv",
-    "objavljeno": "2026-12-09T18:18+01:00"
+    "hash": "55fec161be3973a5962865062fbf058926118ae6289658149a04514db2d62617",
+    "datoteka": "79124303726_SALON_CERNICKA_19_ZAGREB_OLA_USLUGE_0001_20261212_0138.csv",
+    "objavljeno": "2026-12-12T01:38+01:00"
   },
   "ROBA": {
-    "hash": "e5a8d3881f095dcd1583e8282623698ad6ab2feb555da644b5b7fc8302f8eef0",
-    "datoteka": "79124303726_SALON_CERNICKA_19_ZAGREB_OLA_ROBA_0001_20261209_1818.csv",
-    "objavljeno": "2026-12-09T18:18+01:00"
-  }
+    "hash": "7679d19b8b662286baa0244e9bae9b1ea3c4e21efe3e9512b557f83aaee9270a",
+    "datoteka": "79124303726_SALON_CERNICKA_19_ZAGREB_OLA_ROBA_0001_20261212_0138.csv",
+    "objavljeno": "2026-12-12T01:38+01:00"
+  },
+  "arhiva": [
+    {
+      "vrsta": "ROBA",
+      "datoteka": "79124303726_SALON_CERNICKA_19_ZAGREB_OLA_ROBA_0001_20261209_1818.csv",
+      "objavljeno": "2026-12-09T18:18+01:00",
+      "zamijenjeno": "2026-12-12T01:38+01:00"
+    },
+    {
+      "vrsta": "USLUGE",
+      "datoteka": "79124303726_SALON_CERNICKA_19_ZAGREB_OLA_USLUGE_0001_20261209_1818.csv",
+      "objavljeno": "2026-12-09T18:18+01:00",
+      "zamijenjeno": "2026-12-12T01:38+01:00"
+    }
+  ]
 }
