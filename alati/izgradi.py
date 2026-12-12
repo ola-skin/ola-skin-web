@@ -7,14 +7,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 
 STRANICE = [  # (datoteka u src/stranice, put, naslov, opis)
-    ("index", "/", "Studio ljepote OLA – tretmani lica, Zagreb",
-     "Studio ljepote OLA, Cernička 19, Zagreb – REVIDERM tretmani lica od 2005.: analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tel. 01 3011 580."),
+    ("index", "/", "Studio ljepote OLA – njega lica, Zagreb",
+     "Studio ljepote OLA (Studio OLA), kozmetički salon u Zagrebu, Cernička 19 – od 2005., REVIDERM specijalistički centar od 2021.: tretmani lica, analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tel. 01 3011 580."),
     ("njega-lica", "/njega-lica/", "Tretmani lica – Studio ljepote OLA, Zagreb",
      "REVIDERM tretmani lica u Zagrebu: analiza kože, čišćenje lica, posebni tretmani, VEGA anti-age, egzosomi, mikrodermoabrazija, microneedling, MD Prolift."),
     ("usluge", "/usluge/", "Ostale usluge – Studio ljepote OLA, Zagreb",
      "Njega tijela, Afrodita rituali, masaže, depilacija, manikura, pedikura, nokti, obrve i trepavice u Studiju ljepote OLA, Cernička 19, Zagreb."),
     ("o-nama", "/o-nama/", "O nama – Studio ljepote OLA, Zagreb",
-     "Studio ljepote OLA, REVIDERM centar za njegu lica u Zagrebu od 2005. Upoznajte naš tim."),
+     "Studio ljepote OLA u Zagrebu od 2005., službeni REVIDERM specijalistički centar od 2021. Upoznajte naš tim."),
     ("cjenik", "/cjenik/", "Cjenik – Studio ljepote OLA, Zagreb",
      "Cjenik usluga i REVIDERM proizvoda Studija ljepote OLA s baznim cijenama te strojno čitljivi cjenici i arhiva."),
     ("pravila-privatnosti", "/pravila-privatnosti/", "Pravila privatnosti – Studio ljepote OLA",
@@ -66,6 +66,11 @@ def main():
         open(P(s, "index.html"), "w", encoding="utf-8").write(
             f'<!DOCTYPE html><meta charset="utf-8"><title>Preusmjeravanje</title><link rel="canonical" href="https://ola-skin.com{cilj}">'
             f'<meta http-equiv="refresh" content="0; url={cilj}"><a href="{cilj}">ola-skin.com{cilj}</a>')
+    # sitemap.xml za Google Search Console (samo javne stranice, bez preusmjerenja)
+    putevi = [put for _, put, _, _ in STRANICE] + ["/cjenik/arhiva/"]
+    open(P("sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>https://ola-skin.com{put}</loc></url>\n" for put in putevi) + "</urlset>\n")
     print("Stranice izgrađene")
 
 
