@@ -139,7 +139,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 .grid.face{gap:16px}.grid.face details{margin:0}
 details.menu{overflow:visible;background:none;margin:0;border-radius:0}
 /* knjiga standarda: crno-bijele fotografije, tekst tamnosiv */
-.photo img{filter:grayscale(1);mix-blend-mode:normal}
+.photo img{mix-blend-mode:normal}
 .dark{color:#f9ebe6}.dark a{color:#f9ebe6}
 .face .card{border-top:3px solid var(--wine)}
 details.menu{border:0}
