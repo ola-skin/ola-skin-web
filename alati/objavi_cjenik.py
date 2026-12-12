@@ -10,6 +10,9 @@ Pokretanje (iz korijena web stranice):  python3 alati/objavi_cjenik.py
 - Aktualni fajl je uvijek dostupan i na stalnoj adresi cjenik/usluge.csv i cjenik/roba.csv.
 - Osvježi cjenik/index.html i cjenik/arhiva/index.html.
 Ako se ništa nije promijenilo, ne radi ništa (nova objava nije potrebna).
+
+Ponovna objava istih cijena (npr. novi datum objave), s napomenom uz stari fajl u arhivi:
+  python3 alati/objavi_cjenik.py --ponovno --napomena "Tekst napomene"
 """
 import csv, hashlib, html, json, os, re, shutil, sys, unicodedata
 from datetime import datetime
@@ -67,12 +70,12 @@ def citaj(vrsta):
         except (KeyError, ValueError):
             sys.exit(f"podaci/{IZVOR[vrsta]} red {i}: neispravna cijena")
         if vrsta == "USLUGE":
-            zak.append([r["naziv"], eur(c), r.get("posebna_prodaja", ""), eur(b)])
+            zak.append([r["naziv"], eur(c), r.get("posebna_prodaja", "") or "NE", eur(b)])
             web.append({"k": r.get("kategorija", ""), "n": r["naziv"], "c": eur(c), "b": eur(b), "p": r.get("posebna_prodaja", "")})
         else:
             neto, jm, jc = pakiranje(r.get("pakiranje", ""), c)
             ean = r.get("ean", "")
-            zak.append([r["naziv"], r.get("sifra", ""), r.get("marka", ""), neto, jm, eur(c), r.get("posebna_prodaja", ""), jc, ean, ean, eur(b)])
+            zak.append([r["naziv"], r.get("sifra", ""), r.get("marka", ""), neto, jm, eur(c), r.get("posebna_prodaja", "") or "NE", jc, ean, ean, eur(b)])
             web.append({"k": r.get("kategorija", ""), "n": r["naziv"], "m": r.get("marka", ""), "q": neto, "c": eur(c), "b": eur(b),
                         "j": f"{jc} €/{jm}", "p": r.get("posebna_prodaja", "")})
     return zak, web
@@ -86,7 +89,7 @@ def u_csv(vrsta, tijelo):
     return "\r\n".join(out) + "\r\n"
 
 
-def main():
+def main(ponovno=False, napomena=""):
     post = json.load(open(P("podaci", "postavke.json"), encoding="utf-8"))
     stanje_put = P("cjenik", "stanje.json")
     stanje = json.load(open(stanje_put, encoding="utf-8")) if os.path.exists(stanje_put) else {}
@@ -99,7 +102,7 @@ def main():
         sadrzaj = u_csv(vrsta, tijelo)
         h = hashlib.sha256(sadrzaj.encode()).hexdigest()
         st = stanje.get(vrsta)
-        if st and st["hash"] == h:
+        if st and st["hash"] == h and not ponovno:
             print(f"{vrsta}: bez promjene, objava nije potrebna")
             continue
         ime = "_".join([slug(post["oznaka_trgovca"]), slug(post["vrsta_prodajnog_mjesta"]), slug(post["adresa"]),
@@ -109,7 +112,8 @@ def main():
             shutil.move(P("cjenik", st["datoteka"]), P("cjenik", "arhiva", st["datoteka"]))
             stanje.setdefault("arhiva", []).insert(0, {"vrsta": vrsta, "datoteka": st["datoteka"],
                                                        "objavljeno": st["objavljeno"],
-                                                       "zamijenjeno": sad.isoformat(timespec="minutes")})
+                                                       "zamijenjeno": sad.isoformat(timespec="minutes"),
+                                                       **({"napomena": napomena} if napomena else {})})
         with open(P("cjenik", ime), "w", encoding="utf-8", newline="") as f:
             f.write(sadrzaj)
         shutil.copyfile(P("cjenik", ime), P("cjenik", STALNO[vrsta]))
@@ -139,18 +143,24 @@ def stranice(stanje):
     if not arh:
         a.append("<p>Arhiva je zasad prazna jer se cijene nisu mijenjale.</p>")
     else:
-        a.append("<table><tr><th>Vrsta</th><th>Datoteka</th><th>Vrijedio od</th><th>Zamijenjen</th></tr>")
+        a.append("<table><tr><th>Vrsta</th><th>Datoteka</th><th>Vrijedio od</th><th>Zamijenjen</th><th>Napomena</th></tr>")
         for e in arh:
             d = html.escape(e["datoteka"])
             a.append(f'<tr><td>{e["vrsta"].capitalize()}</td><td><a href="{d}"><code>{d}</code></a></td>'
-                     f'<td>{dt(e["objavljeno"])}</td><td>{dt(e["zamijenjeno"])}</td></tr>')
+                     f'<td>{dt(e["objavljeno"])}</td><td>{dt(e["zamijenjeno"])}</td>'
+                     f'<td>{html.escape(e.get("napomena", ""))}</td></tr>')
         a.append("</table>")
     a.append('<p><a href="../">← Aktualni cjenik</a></p>')
     open(P("cjenik", "arhiva", "index.html"), "w", encoding="utf-8").write(OKVIR.format(t="Arhiva cjenika", b="".join(a)))
 
 
 if __name__ == "__main__":
-    main()
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ponovno", action="store_true", help="objavi novi fajl i kad se cijene nisu promijenile")
+    ap.add_argument("--napomena", default="", help="napomena uz prethodni fajl u arhivi")
+    arg = ap.parse_args()
+    main(arg.ponovno, arg.napomena)
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     import izgradi
     izgradi.main()
