@@ -128,6 +128,8 @@ def dt(iso):
 
 OKVIR = """<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{t} – Studio ljepote OLA</title>
+<meta name="description" content="Prethodni cjenici usluga i proizvoda Studija ljepote OLA, Zagreb.">
+<link rel="canonical" href="https://ola-skin.com/cjenik/arhiva/">
 <style>body{{font:16px/1.55 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px;color:#2a1418}}
 a{{color:#8a2340}}table{{border-collapse:collapse;width:100%}}td,th{{border-bottom:1px solid #eadcd8;padding:8px;text-align:left}}
 code{{overflow-wrap:anywhere}}</style></head><body><p><a href="/">← Studio ljepote OLA</a> · <a href="/cjenik/">Cjenik</a></p>{b}</body></html>"""
