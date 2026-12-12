@@ -70,12 +70,12 @@ def citaj(vrsta):
         except (KeyError, ValueError):
             sys.exit(f"podaci/{IZVOR[vrsta]} red {i}: neispravna cijena")
         if vrsta == "USLUGE":
-            zak.append([r["naziv"], eur(c), r.get("posebna_prodaja", ""), eur(b)])
+            zak.append([r["naziv"], eur(c), r.get("posebna_prodaja", "") or "NE", eur(b)])
             web.append({"k": r.get("kategorija", ""), "n": r["naziv"], "c": eur(c), "b": eur(b), "p": r.get("posebna_prodaja", "")})
         else:
             neto, jm, jc = pakiranje(r.get("pakiranje", ""), c)
             ean = r.get("ean", "")
-            zak.append([r["naziv"], r.get("sifra", ""), r.get("marka", ""), neto, jm, eur(c), r.get("posebna_prodaja", ""), jc, ean, ean, eur(b)])
+            zak.append([r["naziv"], r.get("sifra", ""), r.get("marka", ""), neto, jm, eur(c), r.get("posebna_prodaja", "") or "NE", jc, ean, ean, eur(b)])
             web.append({"k": r.get("kategorija", ""), "n": r["naziv"], "m": r.get("marka", ""), "q": neto, "c": eur(c), "b": eur(b),
                         "j": f"{jc} €/{jm}", "p": r.get("posebna_prodaja", "")})
     return zak, web
