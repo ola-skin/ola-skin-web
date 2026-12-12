@@ -132,12 +132,14 @@
   <p><a class="btn" href="tel:+38513011580">Naruči termin</a></p>
 </div></dialog>
 <script>{const d=document,dl=d.querySelector('.sheet');d.documentElement.classList.add('js');
-const open=a=>{d.getElementById('sheet-e').textContent=a.querySelector('.eye').textContent;d.getElementById('sheet-t').textContent=a.querySelector('h3').textContent;d.getElementById('sheet-p').textContent=a.querySelector('.tr-o p').textContent;d.getElementById('sheet-b').innerHTML=a.querySelector('.det').innerHTML;dl.showModal();dl.querySelector('.sheet-in').scrollTop=0;history.replaceState(null,'','#'+a.id)};
+const open=a=>{d.getElementById('sheet-e').textContent=a.querySelector('.eye').textContent;d.getElementById('sheet-t').textContent=a.querySelector('h3').textContent;d.getElementById('sheet-p').textContent=a.querySelector('.tr-o p').textContent;d.getElementById('sheet-b').innerHTML=a.querySelector('.det').innerHTML;dl.showModal();dl.querySelector('.sheet-in').scrollTop=0;history.replaceState(null,'','?tretman='+a.id)};
 d.querySelectorAll('.tr-o').forEach(b=>b.addEventListener('click',()=>open(b.parentNode)));
-const close=()=>{dl.close();history.replaceState(null,'',location.pathname)};
-dl.querySelector('.sheet-x').addEventListener('click',close);dl.addEventListener('click',e=>{if(e.target===dl)close()});dl.addEventListener('cancel',()=>history.replaceState(null,'',location.pathname));
+const q=new URLSearchParams(location.search),back=q.has('natrag')&&history.length>1;
+const close=()=>{if(back&&location.search){history.back();return}dl.close();history.replaceState(null,'',location.pathname)};
+dl.querySelector('.sheet-x').addEventListener('click',close);dl.addEventListener('click',e=>{if(e.target===dl)close()});dl.addEventListener('cancel',e=>{e.preventDefault();close()});
 d.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;let n=0;d.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b));d.querySelectorAll('.tr-c').forEach(c=>{const s=f==='sve'||c.dataset.t.split(' ').some(t=>t===f||t==='sve');c.hidden=!s;n+=s});d.querySelector('.none').hidden=n>0;d.querySelector('.trs').scrollLeft=0}));
-const h=location.hash.slice(1),t=h&&d.getElementById(h);if(t&&t.classList.contains('tr-c'))open(t);}</script>
+const h=q.get('tretman')||location.hash.slice(1),t=h&&d.getElementById(h);
+if(t&&t.classList.contains('tr-c')){if('scrollRestoration'in history)history.scrollRestoration='manual';const r=d.querySelector('.trs');r.scrollLeft+=t.getBoundingClientRect().left-r.getBoundingClientRect().left-parseFloat(getComputedStyle(r).paddingLeft);open(t);scrollTo(0,0);addEventListener('load',()=>{if(dl.open)scrollTo(0,0)})}}</script>
 </main>
 <section class="band dark" style="padding-block:40px"><div class="wrap cols">
   <div><img src="/slike/logo-bijeli.png" alt="Olá" width="210" height="90" style="width:210px;height:auto"><p>Studio ljepote OLA<br>Cernička 19, 10000 Zagreb</p></div>
