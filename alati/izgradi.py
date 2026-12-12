@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 
 STRANICE = [  # (datoteka u src/stranice, put, naslov, opis)
-    ("index", "/", "Studio ljepote OLA – kozmetički salon i tretmani lica, Zagreb",
+    ("index", "/", "Studio ljepote OLA – njega lica, Zagreb",
      "Studio ljepote OLA (Studio OLA), kozmetički salon u Zagrebu, Cernička 19 – od 2005., REVIDERM specijalistički centar od 2021.: tretmani lica, analiza kože, čišćenje lica, anti-age, VEGA, egzosomi, mikrodermoabrazija. Tel. 01 3011 580."),
     ("njega-lica", "/njega-lica/", "Tretmani lica – Studio ljepote OLA, Zagreb",
      "REVIDERM tretmani lica u Zagrebu: analiza kože, čišćenje lica, posebni tretmani, VEGA anti-age, egzosomi, mikrodermoabrazija, microneedling, MD Prolift."),
