@@ -110,6 +110,7 @@ footer{padding:24px max(5vw,16px);font-size:14px;color:var(--muted);text-align:c
 @media(max-width:600px){.btn.alt{margin-left:0}.btn{margin-right:6px}}
 .page-h{background:var(--blush)}.page-h h1{font-size:clamp(36px,5vw,56px);color:var(--wine)}.page-h p{font-size:19px;max-width:40em;color:var(--muted);margin:0}
 .card a.more{display:inline-block;margin-top:10px}
+.karta{font-weight:500}
 .scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 .photo{background:#f4f3f2;border-radius:4px;overflow:hidden;margin:0 0 16px;line-height:0}
 .photo img{width:100%;height:auto;display:block;mix-blend-mode:multiply}
