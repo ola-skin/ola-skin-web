@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ola-skin.com/sitemap.xml

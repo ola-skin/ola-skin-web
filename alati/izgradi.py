@@ -66,6 +66,11 @@ def main():
         open(P(s, "index.html"), "w", encoding="utf-8").write(
             f'<!DOCTYPE html><meta charset="utf-8"><title>Preusmjeravanje</title><link rel="canonical" href="https://ola-skin.com{cilj}">'
             f'<meta http-equiv="refresh" content="0; url={cilj}"><a href="{cilj}">ola-skin.com{cilj}</a>')
+    # sitemap.xml za Google Search Console (samo javne stranice, bez preusmjerenja)
+    putevi = [put for _, put, _, _ in STRANICE] + ["/cjenik/arhiva/"]
+    open(P("sitemap.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"  <url><loc>https://ola-skin.com{put}</loc></url>\n" for put in putevi) + "</urlset>\n")
     print("Stranice izgrađene")
 
 
