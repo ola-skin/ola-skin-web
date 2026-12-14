@@ -1,6 +1,7 @@
 name: Objava cjenika
 on:
   push:
+    branches: [main]
     paths: ['podaci/**', 'src/**', 'alati/**', 'stil.css']
   workflow_dispatch:
 permissions:
